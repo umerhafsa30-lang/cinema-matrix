@@ -28,11 +28,9 @@ import java.util.PriorityQueue;
 import java.util.Set;
 import java.util.Stack;
 
-public class DSMovieManager extends Application {
+public class  CinemaMatrix extends Application {
 
-    /* =========================================================================
-       1. DATA MODELS & DATA STRUCTURES
-       ========================================================================= */
+   
 
     static class Movie {
         String id;
@@ -180,9 +178,7 @@ public class DSMovieManager extends Application {
         }
     }
 
-    /* =========================================================================
-       2. GLOBAL APP STATE & DASHBOARD
-       ========================================================================= */
+    
 
     private final CustomLinkedList activeMovies = new CustomLinkedList();
     private final CustomQueue bookingLogQueue = new CustomQueue();
@@ -486,9 +482,6 @@ public class DSMovieManager extends Application {
         return scene;
     }
 
-    /* =========================================================================
-       3. ACTION METHODS
-       ========================================================================= */
 
     private void undoLastBooking() {
         if (undoStack.isEmpty()) {
@@ -549,9 +542,7 @@ public class DSMovieManager extends Application {
         showCustomAlert("TRENDING MOVIES", sb.toString());
     }
 
-    /* =========================================================================
-       4. VISUAL MOVIE CARDS & FILTERS
-       ========================================================================= */
+    
 
     private void refreshDashboard() {
         rebuildGenreFilterBar();
@@ -996,13 +987,13 @@ public class DSMovieManager extends Application {
         ButtonType payNowBtn = new ButtonType("Pay $" + String.format("%.2f", totalPaid), ButtonBar.ButtonData.OK_DONE);
         dp.getButtonTypes().addAll(payNowBtn, ButtonType.CANCEL);
 
-        // Attach custom button validation logic to prevent submission without valid input
+       
         Button payButtonNode = (Button) dp.lookupButton(payNowBtn);
         payButtonNode.addEventFilter(javafx.event.ActionEvent.ACTION, event -> {
             String method = paymentMethodBox.getValue();
             if ("Credit/Debit Card".equals(method) && cardNumberField.getText().trim().isEmpty()) {
                 showCustomAlert("CARD DETAILS REQUIRED", "Please enter your card number or reference details to complete payment.");
-                event.consume(); // Prevents dialog from closing/completing
+                event.consume();
             }
         });
 
@@ -1105,10 +1096,6 @@ public class DSMovieManager extends Application {
         dp.getButtonTypes().add(ButtonType.CLOSE);
         dialog.showAndWait();
     }
-
-    /* =========================================================================
-       5. STYLING & HELPER UTILITIES
-       ========================================================================= */
 
     private Label formLabel(String text) {
         Label l = new Label(text);
